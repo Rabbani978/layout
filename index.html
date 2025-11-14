@@ -1,0 +1,721 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Layout Template</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Global & Reset */
+        :root {
+            --primary: #2563eb;       /* Blue */
+            --secondary: #10b981;     /* Green */
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f3f4f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 1. Navbar: Flexbox Layout (Logo Left, Menu Right) */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            background-color: #fff;
+            z-index: 1000;
+        }
+
+        .navbar-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .navbar-menu {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .navbar-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .navbar-menu a:hover {
+            color: var(--primary);
+        }
+
+        /* 2. Hero Section: Full-width Image Background */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://picsum.photos/1200/500?random=2') no-repeat center center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 120px 0;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-primary {
+            padding: 12px 30px;
+            background-color: var(--secondary);
+            color: #fff;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        .btn-primary:hover { background-color: #0c9b6e; }
+
+        /* 3. Split Section: Content and Image (Two Columns) */
+        .split-section {
+            padding: 80px 0;
+            background-color: var(--bg-light);
+        }
+        
+        .split-container {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .split-content {
+            flex: 1;
+        }
+
+        .split-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .split-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* 4. Grid Layout Section (Gallery/Products) */
+        .grid-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .grid-container {
+            display: grid;
+            /* Interview Question: The Auto-Fit Grid */
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .grid-item {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            text-align: left;
+            transition: transform 0.3s;
+        }
+        .grid-item:hover { transform: translateY(-5px); }
+
+        .grid-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .grid-item-content {
+            padding: 20px;
+        }
+        .grid-item-content h3 { color: var(--primary); margin-bottom: 10px; }
+        .grid-item-content p { color: var(--text-light); font-size: 0.9rem; }
+
+        /* 5. Footer: Dark Background & Flexbox */
+        .footer {
+            background-color: var(--text-dark);
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        /* Media Queries (Responsiveness) */
+        @media (max-width: 768px) {
+            .navbar-menu {
+                display: none; /* Hide menu for small screens */
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            /* Flex direction change for split section */
+            .split-container {
+                flex-direction: column; 
+            }
+            .split-content {
+                order: 2; /* Put content below image */
+            }
+            .split-image {
+                order: 1; /* Put image first */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-logo">Universal</div>
+            <ul class="navbar-menu">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Features</a></li>
+                <li><a href="#">Gallery</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <header class="hero">
+        <div class="hero-content container">
+            <h1>Master All Layouts with This Template</h1>
+            <p>এই একটি কোডেই Flexbox, Grid এবং Responsive Design এর সেরা ব্যবহার দেখানো হয়েছে।</p>
+            <a href="#gallery" class="btn-primary">View Examples</a>
+        </div>
+    </header>
+
+    <section class="split-section">
+        <div class="container split-container">
+            <div class="split-content">
+                <h2>Flexbox vs. Grid</h2>
+                <p style="margin-bottom: 15px;">**Flexbox** মূলত **এক-মাত্রিক (One-Dimensional)** লেআউটের জন্য: একটি রো (Row) অথবা একটি কলাম (Column)। যেমন এই সেকশনের কন্টেন্ট ও ইমেজ পাশাপাশি রাখা।</p>
+                <p>অন্যদিকে, **CSS Grid** হলো **দ্বি-মাত্রিক (Two-Dimensional)** লেআউটের জন্য: রো এবং কলাম, দুটোই একসাথে নিয়ন্ত্রণ করতে পারে। যেমন নিচের গ্যালারি সেকশন।</p>
+                <a href="#" class="btn-primary" style="background-color: var(--primary); margin-top: 20px;">Learn More</a>
+            </div>
+            <div class="split-image">
+                <img src="https://picsum.photos/400/300?random=3" alt="Abstract Image">
+            </div>
+        </div>
+    </section>
+
+    <section class="grid-section" id="gallery">
+        <div class="container">
+            <h2>Our Responsive Gallery (CSS Grid)</h2>
+            <div class="grid-container">
+                
+                <div class="grid-item">
+                    <img src="https://picsum.photos/300/200?random=4" alt="Image 1">
+                    <div class="grid-item-content">
+                        <h3>Item One</h3>
+                        <p>এখানে গ্রিডের ব্যবহার দেখানো হয়েছে। ছোট স্ক্রিনে এটি ১টি কলামে এবং বড় স্ক্রিনে ৩টি কলামে দেখাবে।</p>
+                    </div>
+                </div>
+
+                <div class="grid-item">
+                    <img src="https://picsum.photos/300/200?random=5" alt="Image 2">
+                    <div class="grid-item-content">
+                        <h3>Item Two</h3>
+                        <p>এটি CSS Grid এর একটি চমৎকার কৌশল: `auto-fit` এবং `minmax()` ব্যবহার করা হয়েছে রেসপনসিভনেস নিশ্চিত করতে।</p>
+                    </div>
+                </div>
+
+                <div class="grid-item">
+                    <img src="https://picsum.photos/300/200?random=6" alt="Image 3">
+                    <div class="grid-item-content">
+                        <h3>Item Three</h3>
+                        <p>ইন্টারভিউতে এই সেকশনটি দেখিয়ে আপনি Grid Layout-এর গভীর ধারণা প্রদর্শন করতে পারেন।</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Universal Template. All Rights Reserved.</p>
+            <p style="font-size: 0.8rem; margin-top: 5px;">Built with Flexbox & CSS Grid.</p>
+        </div>
+    </footer>
+
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Success Layout</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* 1. Global Reset & Setup */
+        :root {
+            --primary-color: #4f46e5;
+            --secondary-color: #10b981;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        /* 2. Modern Navbar (Flexbox: Logo Left, Menu Center, Button Right) */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            box-shadow: 0 1px 10px rgba(0, 0, 0, 0.05);
+            position: sticky; /* Interview Question: Stickiness */
+            top: 0;
+            z-index: 1000;
+            background-color: #fff;
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .navbar-menu {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .navbar-menu a {
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: color 0.3s;
+        }
+
+        .navbar-menu a:hover {
+            color: var(--primary-color);
+        }
+
+        .navbar-button {
+            padding: 8px 18px;
+            background-color: var(--primary-color);
+            color: #fff;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .navbar-button:hover {
+            background-color: #3b30bd;
+        }
+
+        /* 3. Hero Section (Flexbox: Split Layout with Background Image) */
+        .hero {
+            background: url('https://picsum.photos/1200/600?random=1') no-repeat center center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 100px 0;
+            height: 50vh; /* Adjust height based on content */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.4); /* Overlay for readability */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .hero-cta {
+            padding: 12px 25px;
+            background-color: var(--secondary-color);
+            color: #fff;
+            border-radius: 6px;
+            font-weight: 600;
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+
+        .hero-cta:hover {
+            background-color: #0c9b6e;
+        }
+
+        /* 4. Card Section (CSS Grid: Responsive Column Layout) */
+        .card-section {
+            padding: 60px 0;
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+
+        .card-section h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: var(--text-dark);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Interview Q: Responsive Grid */
+            gap: 30px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            text-align: left;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* 5. Footer (Flexbox: Multi-column with social icons) */
+        .footer {
+            background-color: var(--text-dark);
+            color: #fff;
+            padding: 50px 0 20px 0;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap; /* Important for responsiveness */
+            gap: 30px;
+        }
+
+        .footer-col {
+            flex: 1 1 200px; /* Important for responsiveness */
+            margin-bottom: 20px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            height: 2px;
+            width: 50px;
+            background-color: var(--secondary-color);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li:not(:last-child) {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #ccc;
+            font-size: 0.9rem;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: #fff;
+            padding-left: 8px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            height: 40px;
+            width: 40px;
+            background-color: rgba(255, 255, 255, 0.2);
+            margin: 0 10px 10px 0;
+            text-align: center;
+            line-height: 40px;
+            border-radius: 50%;
+            color: #fff;
+            transition: all 0.5s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--text-dark);
+            background-color: #fff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+            color: #ccc;
+        }
+
+
+        /* 6. Media Queries (Responsiveness) */
+        @media (max-width: 768px) {
+            .navbar-menu {
+                display: none; /* Hide menu on small screens (mention Hamburger idea) */
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .footer-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .footer-col {
+                flex: 1 1 100%;
+                text-align: center;
+                margin-bottom: 25px;
+            }
+            
+            .footer-col h4::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .footer-col ul {
+                text-align: center;
+            }
+
+            .footer-col ul li a:hover {
+                padding-left: 0;
+            }
+            
+        }
+        
+        @media (max-width: 480px) {
+             .navbar {
+                 padding: 15px 10px;
+             }
+             .navbar-button {
+                 padding: 6px 12px;
+             }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-logo">BrandName</div>
+            
+            <ul class="navbar-menu">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <a href="#" class="navbar-button">Get Started</a>
+        </div>
+    </nav>
+    
+    <header class="hero" id="hero">
+        <div class="hero-content">
+            <h1>We Build Modern & Scalable Web Solutions</h1>
+            <p>আপনার কোম্পানির গুরুত্বপূর্ণ তথ্য, মূল বার্তা এবং লক্ষ্য এই অংশে সুন্দরভাবে উপস্থাপন করুন।</p>
+            <a href="#" class="hero-cta">Explore Our Work →</a>
+        </div>
+    </header>
+
+    <section class="card-section" id="features">
+        <div class="container">
+            <h2>Our Key Features</h2>
+            <div class="card-grid">
+                
+                <div class="card">
+                    <h3>Responsive Design</h3>
+                    <p>Flexbox এবং Grid ব্যবহার করে যেকোনো ডিভাইসে পারফেক্ট লেআউট নিশ্চিত করি। এটি বর্তমান ডিজাইনের সবচেয়ে গুরুত্বপূর্ণ দিক।</p>
+                </div>
+
+                <div class="card">
+                    <h3>Clean Code</h3>
+                    <p>ইন্টারভিউতে Clean এবং Semantic HTML5 কোড দেখান, যা সহজেই মেইন্টেইন করা যায় এবং সার্চ ইঞ্জিন বান্ধব।</p>
+                </div>
+
+                <div class="card">
+                    <h3>High Performance</h3>
+                    <p>কম সিএসএস ফাইল এবং অপটিমাইজড স্ট্রাকচার ব্যবহার করে ফাস্ট লোডিং স্পিড নিশ্চিত করা হয়।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Services</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Get In Touch</h4>
+                    <ul>
+                        <li><a href="#">Dhaka, Bangladesh</a></li>
+                        <li><a href="#">info@example.com</a></li>
+                        <li><a href="#">+880 1XXXXXXXXX</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div class="footer-bottom">
+                &copy; <span id="year">2024</span> BrandName. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
